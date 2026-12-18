@@ -4,10 +4,12 @@
 
 function applyTheme(theme, triggerFlash = true) {
     const html = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const themeIcon = document.getElementById('theme-icon');
     const mobileThemeIcon = document.getElementById('mobile-theme-icon');
     const mobileThemeLabel = document.getElementById('mobile-theme-label');
     const footerThemeBtn = document.getElementById('footer-theme-btn');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
     if (triggerFlash) {
         document.body.classList.add('e-ink-pulse');
@@ -17,6 +19,8 @@ function applyTheme(theme, triggerFlash = true) {
     if (theme === 'e-ink') {
         html.classList.remove('dark');
         html.classList.add('e-ink');
+        if (themeColorMeta) themeColorMeta.setAttribute('content', '#f4f1ea');
+        if (themeToggleBtn) themeToggleBtn.setAttribute('title', 'Switch to Cyber Dark Mode');
         if (themeIcon) {
             themeIcon.innerHTML = `
                 <svg class="w-4 h-4 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -31,6 +35,8 @@ function applyTheme(theme, triggerFlash = true) {
     } else {
         html.classList.remove('e-ink');
         html.classList.add('dark');
+        if (themeColorMeta) themeColorMeta.setAttribute('content', '#070a13');
+        if (themeToggleBtn) themeToggleBtn.setAttribute('title', 'Switch to Eye-Soothing E-Ink Display Mode');
         if (themeIcon) {
             themeIcon.innerHTML = `
                 <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -54,13 +60,13 @@ function toggleTheme() {
     }
 }
 
-// Initialize Theme from localStorage on script execution
+// Initialize Theme from localStorage on script execution (E-Ink default)
 (function initTheme() {
     const savedTheme = localStorage.getItem('msa-theme');
-    if (savedTheme === 'e-ink') {
-        applyTheme('e-ink', false);
-    } else {
+    if (savedTheme === 'cyber') {
         applyTheme('cyber', false);
+    } else {
+        applyTheme('e-ink', false);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
